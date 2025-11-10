@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Forever With Me ✨</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top, #0f172a, #000);
+      color: #b3e5fc;
+      font-family: 'Dancing Script', cursive;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+      flex-direction: column;
+      text-align: center;
+      padding: 20px;
+      position: relative;
+    }
+
+    /* Stars */
+    .star {
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+      width: 2px;
+      height: 2px;
+      animation: twinkle 2s infinite;
+    }
+    @keyframes twinkle {
+      0%,100% {opacity:0.3;}
+      50% {opacity:1;}
+    }
+
+    h1 {
+      color: #ff80ab;
+      font-size: 1.8rem;
+      letter-spacing: 2px;
+      margin-bottom: 20px;
+      opacity: 0;
+      animation: fadeIn 2s ease forwards, glow 2.5s ease-in-out infinite alternate;
+    }
+
+    #lyrics {
+      font-size: 1.4rem;
+      line-height: 2.2rem;
+      white-space: pre-wrap;
+      max-width: 600px;
+      max-height: 60vh;
+      opacity: 0;
+      padding: 0;
+      overflow: hidden;
+      /* Gradient effect but transparent fallback for readability */
+      background: linear-gradient(90deg, #ff80ab, #f48fb1, #b3e5fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-size: 200% 200%;
+      animation: gradientShift 6s infinite linear, fadeIn 3s ease 1.5s forwards;
+    }
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 8px;
+      height: 1.5rem;
+      background: #f48fb1;
+      margin-left: 4px;
+      animation: blink 0.8s infinite;
+      vertical-align: middle;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .click-text {
+      position: absolute;
+      bottom: 40px;
+      font-size: 0.9rem;
+      color: #f8bbd0;
+      opacity: 0.8;
+      animation: fadeIn 2s ease 2s forwards, glow 3s ease-in-out infinite alternate;
+    }
+
+    .heart {
+      position: absolute;
+      color: #ff80ab;
+      font-size: 20px;
+      opacity: 0.8;
+      animation: floatUp 6s linear infinite;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-120vh) scale(1.5); opacity: 0; }
+    }
+
+    #final-heart {
+      position: absolute;
+      font-size: 120px;
+      color: #ff80ab;
+      opacity: 0;
+      transition: opacity 2s ease, transform 2s ease;
+      transform: scale(0.5);
+    }
+    #final-heart.show {
+      opacity: 1;
+      transform: scale(1);
+      animation: heartbeat 1.5s infinite ease-in-out, glow 2.5s ease-in-out infinite alternate;
+    }
+    @keyframes heartbeat {
+      0%,100% {transform: scale(1);}
+      50% {transform: scale(1.2);}
+    }
+
+    /* Side Images */
+    .side-img {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 200px;
+      height: 300px;
+      object-fit: cover;
+      border-radius: 20px;
+      box-shadow: 0 0 25px #ff80ab;
+      opacity: 0;
+      transition: opacity 2s ease, transform 0.3s ease;
+    }
+    .side-img.show { opacity: 1; }
+    .left-img { left: 40px; }
+    .right-img { right: 40px; transform: translateY(-50%) scaleX(-1); }
+
+    @keyframes fadeIn { to { opacity: 1; } }
+    @keyframes glow {
+      0% { text-shadow: 0 0 10px #ffb6c1, 0 0 20px #ff80ab; }
+      100% { text-shadow: 0 0 20px #ffb6c1, 0 0 35px #ff80ab; }
+    }
+  </style>
+</head>
+<body>
+  <h1>💖 Forever With Me 💖</h1>
+  <img src="nim1.jpg" alt="Her Left" class="side-img left-img">
+  <img src="nim2.jpg" alt="Her Right" class="side-img right-img">
+  <div id="lyrics"></div>
+  <div class="click-text">Click anywhere to play music 🎧</div>
+  <div id="final-heart">❤</div>
+
+  <audio id="bg-music" src="musick.mp3" preload="auto"></audio>
+
+  <script>
+    // Stars
+    for(let i=0;i<100;i++){
+      const star=document.createElement('div');
+      star.className='star';
+      star.style.top=Math.random()*100+'vh';
+      star.style.left=Math.random()*100+'vw';
+      star.style.width=(1+Math.random()*2)+'px';
+      star.style.height=star.style.width;
+      star.style.animationDuration=(1+Math.random()*2)+'s';
+      document.body.appendChild(star);
+    }
+
+    // Lyrics
+    const lyrics = [
+      { text: "Your morning eyes, I could stare like watching stars", lineDelay: 1400, charDelay: 95 },
+      { text: "I could walk you by, and I'll tell without a thought", lineDelay: 1400, charDelay: 95 },
+      { text: "You'd be mine, would you mind if I took your hand tonight?", lineDelay: 1500, charDelay: 100 },
+      { text: "Know you're all that I want this life", lineDelay: 4000, charDelay: 95 },
+      { text: "", lineDelay: 1000, charDelay: 0 },
+      { text: "I'll imagine we fell in love", lineDelay: 700, charDelay: 70 },
+      { text: "I'll nap under moonlight skies with you", lineDelay: 700, charDelay: 70 },
+      { text: "I think I'll picture us, you with the waves", lineDelay: 1000, charDelay: 70 },
+      { text: "The ocean's colors on your face", lineDelay: 1000, charDelay: 70 },
+      { text: "I'll leave my heart with your air", lineDelay: 1000, charDelay: 70 },
+      { text: "So let me fly with you", lineDelay: 1200, charDelay: 70 },
+      { text: "Will you be forever with me?", lineDelay: 1200, charDelay: 60 }
+    ];
+
+    const textEl=document.getElementById("lyrics");
+    const cursor=document.createElement("span");
+    cursor.className="cursor";
+    textEl.appendChild(cursor);
+
+    let line=0;
+    function typeLine(){
+      if(line>=lyrics.length){cursor.style.display="none";hideLyricsAndShowHeart();return;}
+      const current=lyrics[line];
+      let index=0;
+      function typeChar(){
+        if(index<current.text.length){
+          textEl.insertBefore(document.createTextNode(current.text[index]),cursor);
+          index++;
+          setTimeout(typeChar,current.charDelay);
+        } else {
+          textEl.insertBefore(document.createTextNode("\n"),cursor);
+          line++;
+          setTimeout(typeLine,current.lineDelay);
+        }
+      }
+      typeChar();
+    }
+
+    // Click event
+    document.body.addEventListener('click',()=>{
+      const music=document.getElementById('bg-music');
+      if(music.paused){
+        music.volume=0.0;
+        music.play();
+        const fade=setInterval(()=>{
+          if(music.volume<1.0) music.volume+=0.02;
+          else clearInterval(fade);
+        },200);
+
+        // show side images
+        document.querySelectorAll('.side-img').forEach(img=>img.classList.add('show'));
+        typeLine();
+        document.querySelector('.click-text').style.display='none';
+        startHearts();
+      }
+    },{once:true});
+
+    function startHearts(){
+      setInterval(()=>{
+        const heart=document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML="❤";
+        heart.style.left=Math.random()*100+"vw";
+        heart.style.fontSize=14+Math.random()*20+"px";
+        heart.style.animationDuration=4+Math.random()*4+"s";
+        document.body.appendChild(heart);
+        setTimeout(()=>heart.remove(),8000);
+      },400);
+    }
+
+    function hideLyricsAndShowHeart(){
+      textEl.style.display='none';
+      const finalHeart=document.getElementById('final-heart');
+      finalHeart.classList.add('show');
+    }
+
+    // Parallax side images
+    document.addEventListener('mousemove',(e)=>{
+      const x=(e.clientX/window.innerWidth-0.5)*20;
+      document.querySelector('.left-img').style.transform=`translateY(-50%) rotateY(${x}deg)`;
+      document.querySelector('.right-img').style.transform=`translateY(-50%) scaleX(-1) rotateY(${x}deg)`;
+    });
+  </script>
+</body>
+</html>
